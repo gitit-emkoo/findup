@@ -15,11 +15,21 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    images: [
+      {
+        url: "/images/og.jpg",
+        width: 1200,
+        height: 675,
+        alt: SITE_TITLE,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: ["/images/og.jpg"],
   },
 };
 
