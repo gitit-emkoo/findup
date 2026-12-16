@@ -4,6 +4,7 @@ import FinalCtaSection from "@/components/FinalCtaSection";
 import HeroSection from "@/components/HeroSection";
 import HowSection from "@/components/HowSection";
 import PreviewSection from "@/components/PreviewSection";
+import ValueSection from "@/components/ValueSection";
 import ProgramsSection from "@/components/ProgramsSection";
 import WhySection from "@/components/WhySection";
 
@@ -13,6 +14,7 @@ export default function HomePage() {
       <HeroSection />
       <WhySection />
       <PreviewSection />
+      <ValueSection />
       <HowSection />
       <ProgramsSection />
       <EligibilitySection />

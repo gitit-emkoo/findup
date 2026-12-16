@@ -484,6 +484,90 @@ img {
   margin-top: 28px;
 }
 
+.value-try {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.value-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.value-fields label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.value-fields span {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.value-fields select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.value-lock {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.value-range {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--navy-soft);
+}
+
+.value-range strong {
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  color: transparent;
+  text-shadow: 0 0 12px rgba(30, 43, 88, 0.55);
+}
+
+.value-lock.is-ready .value-range strong {
+  color: var(--navy);
+  text-shadow: none;
+  filter: blur(7px);
+  user-select: none;
+}
+
+.value-lock p {
+  margin: 0 auto 16px;
+  max-width: 28em;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.value-note {
+  width: min(760px, 100%);
+  margin: 16px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
 .how {
   background: transparent;
 }
@@ -803,6 +887,10 @@ img {
 
   .btn {
     width: 100%;
+  }
+
+  .value-fields {
+    grid-template-columns: 1fr;
   }
 
   .how-steps {

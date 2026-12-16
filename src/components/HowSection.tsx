@@ -30,7 +30,7 @@ export default function HowSection() {
           <div className="section-head centered">
             <span className="kicker">HOW IT WORKS</span>
             <h2 id="how-title" className="section-title">
-              서로에서 파트너가 되기까지
+              발견에서 투자까지
             </h2>
           </div>
 
