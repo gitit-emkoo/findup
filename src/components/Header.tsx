@@ -18,11 +18,13 @@ export default function Header() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="site-header-inner">
         <a className="logo-link" href="#top" aria-label="FIND.UP 홈">
-          <Logo tone="light" size="sm" />
+          <Logo tone="dark" size="sm" />
         </a>
         <nav className="nav-links" aria-label="주요 메뉴">
-          <a href="#browse">{CTA_BROWSE}</a>
-          <a className="nav-strong" href="#login">
+          <a className="nav-pill" href="#browse">
+            {CTA_BROWSE}
+          </a>
+          <a className="nav-pill nav-pill-strong" href="#login">
             로그인
           </a>
         </nav>

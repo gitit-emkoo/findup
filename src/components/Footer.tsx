@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
-        <Logo tone="dark" size="sm" withTagline />
+        <Logo tone="dark" size="sm" />
         <span>Find opportunities. Grow together.</span>
       </div>
     </footer>

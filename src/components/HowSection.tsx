@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import Reveal from "@/components/Reveal";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const startupSteps = [
   "기업 등록 신청",
@@ -19,51 +18,127 @@ const individualSteps = [
   "투자 미팅 제안",
 ];
 
+function JourneyColumn({
+  label,
+  steps,
+  accent,
+  activeIndex,
+}: {
+  label: string;
+  steps: string[];
+  accent: "startup" | "individual";
+  activeIndex: number;
+}) {
+  return (
+    <div className={`how-journey how-journey-${accent}`}>
+      <p className="how-journey-label">{label}</p>
+      <ol className="how-journey-list">
+        {steps.map((step, index) => {
+          const state =
+            index < activeIndex ? "is-done" : index === activeIndex ? "is-active" : "is-pending";
+          return (
+            <li className={`how-journey-step ${state}`} key={step}>
+              <span className="how-journey-index" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p>{step}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
 export default function HowSection() {
-  const [tab, setTab] = useState<"startup" | "individual">("startup");
-  const steps = tab === "startup" ? startupSteps : individualSteps;
+  const trackRef = useRef<HTMLElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const rect = track.getBoundingClientRect();
+      const view = window.innerHeight;
+      const total = rect.height - view;
+      if (total <= 0) {
+        setProgress(rect.bottom > 0 && rect.top < view ? 1 : 0);
+        return;
+      }
+      const raw = (view * 0.22 - rect.top) / total;
+      setProgress(Math.min(1, Math.max(0, raw)));
+    };
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const stepCount = startupSteps.length;
+  const activeIndex = Math.min(stepCount - 1, Math.floor(progress * stepCount));
+  const matched = progress >= 0.92;
 
   return (
-    <section className="section how" id="how" aria-labelledby="how-title">
-      <div className="container">
-        <Reveal>
+    <section
+      className="section how"
+      id="how"
+      aria-labelledby="how-title"
+      ref={trackRef}
+      style={{ "--how-progress": progress.toFixed(3) } as CSSProperties}
+    >
+      <div className="how-sticky">
+        <div className="container">
           <div className="section-head centered">
-            <span className="kicker">HOW IT WORKS</span>
             <h2 id="how-title" className="section-title">
               발견에서 투자까지
             </h2>
+            <p className="section-lead">
+              스타트업과 개인 투자자가 각자의 여정으로 만나, 투자 기회로 이어집니다.
+            </p>
           </div>
 
-          <div className="how-tabs" role="tablist" aria-label="이용 방법">
-            <button
-              type="button"
-              role="tab"
-              className={`how-tab${tab === "startup" ? " is-active" : ""}`}
-              aria-selected={tab === "startup"}
-              onClick={() => setTab("startup")}
-            >
-              FOR STARTUPS
-            </button>
-            <button
-              type="button"
-              role="tab"
-              className={`how-tab${tab === "individual" ? " is-active" : ""}`}
-              aria-selected={tab === "individual"}
-              onClick={() => setTab("individual")}
-            >
-              FOR INDIVIDUALS
-            </button>
+          <div className="how-progress" aria-hidden="true">
+            <span className="how-progress-bar" />
           </div>
 
-          <div className="how-steps" role="tabpanel">
-            {steps.map((step, index) => (
-              <div className="how-step" key={step}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{step}</p>
-              </div>
-            ))}
+          <div className="how-split">
+            <JourneyColumn
+              label="FOR STARTUPS"
+              steps={startupSteps}
+              accent="startup"
+              activeIndex={activeIndex}
+            />
+
+            <div className={`how-split-rail${matched ? " is-matched" : ""}`} aria-hidden="true">
+              <span className="how-split-dot" />
+              <span className="how-split-line" />
+              <span className="how-split-meet">MATCH</span>
+              <span className="how-split-line" />
+              <span className="how-split-dot" />
+            </div>
+
+            <JourneyColumn
+              label="FOR INDIVIDUALS"
+              steps={individualSteps}
+              accent="individual"
+              activeIndex={activeIndex}
+            />
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

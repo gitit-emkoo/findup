@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import Footer from "@/components/Footer";
+import GlowLines from "@/components/GlowLines";
 import Header from "@/components/Header";
+import ScrollAtmosphere from "@/components/ScrollAtmosphere";
+import ScrollProgress from "@/components/ScrollProgress";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -36,13 +39,16 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1e2b58",
+  themeColor: "#08080c",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko">
       <body>
+        <ScrollProgress />
+        <ScrollAtmosphere />
+        <GlowLines />
         <Header />
         <main>{children}</main>
         <Footer />

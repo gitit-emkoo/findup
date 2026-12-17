@@ -1,4 +1,4 @@
-import Reveal from "@/components/Reveal";
+import Reveal, { RevealItem } from "@/components/Reveal";
 
 const programs = [
   {
@@ -23,26 +23,29 @@ export default function ProgramsSection() {
     <section className="section programs" id="programs" aria-labelledby="programs-title">
       <div className="container">
         <Reveal>
-          <div className="section-head">
-            <span className="kicker">COMING NEXT</span>
-            <h2 id="programs-title" className="section-title">
-              성장을 위한 그 다음도 준비되고 있습니다.
-            </h2>
-            <p className="section-lead">
-              VC 투자 심사역, 성공한 선배 창업자들과 교류할 수 있는 기회를 넓혀 드리려고
-              합니다.
-            </p>
-          </div>
+          <RevealItem index={0}>
+            <div className="section-head">
+              <h2 id="programs-title" className="section-title">
+                성장을 위한 그 다음도 준비되고 있습니다.
+              </h2>
+              <p className="section-lead">
+                VC 투자 심사역, 성공한 선배 창업자들과 교류할 수 있는 기회를 넓혀 드리려고
+                합니다.
+              </p>
+            </div>
+          </RevealItem>
 
           <div className="program-grid">
-            {programs.map((item) => (
-              <article className="program-item" key={item.title}>
-                <div className="program-media">
-                  <img src={item.image} alt="" />
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
+            {programs.map((item, index) => (
+              <RevealItem index={index + 1} key={item.title}>
+                <article className="program-item">
+                  <div className="program-media">
+                    <img src={item.image} alt="" />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              </RevealItem>
             ))}
           </div>
         </Reveal>

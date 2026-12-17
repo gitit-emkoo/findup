@@ -1,4 +1,4 @@
-import Reveal from "@/components/Reveal";
+import Reveal, { RevealItem } from "@/components/Reveal";
 
 const faqs = [
   {
@@ -24,18 +24,22 @@ export default function FaqSection() {
     <section className="section" id="faq" aria-labelledby="faq-title">
       <div className="container">
         <Reveal>
-          <div className="section-head centered">
-            <span className="kicker">FAQ</span>
-            <h2 id="faq-title" className="section-title">
-              자주 묻는 질문
-            </h2>
-          </div>
+          <RevealItem index={0}>
+            <div className="section-head centered">
+              <h2 id="faq-title" className="section-title">
+                자주 묻는 질문
+              </h2>
+            </div>
+          </RevealItem>
+
           <div className="faq-list">
-            {faqs.map((item) => (
-              <details className="faq-item" key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
+            {faqs.map((item, index) => (
+              <RevealItem index={index + 1} key={item.q}>
+                <details className="faq-item">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              </RevealItem>
             ))}
           </div>
         </Reveal>
