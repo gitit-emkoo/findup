@@ -11,7 +11,7 @@ export default function PreviewSection() {
               <h2 id="preview-title" className="section-title">
                 기업과 서비스가 FIND.UP에 공개되고
                 <br />
-                개인 투자자의 성장 구독 &amp; 투자 미팅으로 이어집니다.
+                성장을 구독하며 관심을 갖던 투자자와 미팅으로 이어집니다. 
               </h2>
             </div>
           </RevealItem>
@@ -19,7 +19,7 @@ export default function PreviewSection() {
           <RevealItem index={1}>
             <figure className="preview-frame">
               <img
-                src="/images/startup-directory.png"
+                src="/images/screenshot.png"
                 alt="FIND.UP 스타트업 목록 화면 미리보기"
               />
             </figure>

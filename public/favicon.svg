@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#08080c"/>
+  <g transform="translate(0 1) scale(1)">
+    <!-- Adapted from FIND.UP brand mark -->
+    <rect x="27" y="2" width="10" height="22" rx="5" fill="#FF6D24"/>
+    <rect x="27" y="40" width="10" height="22" rx="5" fill="#1E2B58"/>
+    <rect x="40" y="10" width="10" height="22" rx="5" fill="#1E2B58" transform="rotate(55 45 21)"/>
+    <rect x="40" y="32" width="10" height="22" rx="5" fill="#FF6D24" transform="rotate(125 45 43)"/>
+    <path
+      d="M8 20c0-3 2.2-5.5 5-5.5 1.4 0 2.7.5 3.7 1.5L30 30.2c.7.7.7 1.9 0 2.6L16.7 46c-1 1-2.3 1.5-3.7 1.5-2.8 0-5-2.5-5-5.5V20z"
+      fill="#1E2B58"
+    />
+    <path
+      d="M13 18.5c1.1 0 2.1.4 2.9 1.2L30 33.7 15.9 47.3c-.8.8-1.8 1.2-2.9 1.2-2.2 0-4-2-4-4.5V23c0-2.5 1.8-4.5 4-4.5z"
+      fill="#152247"
+      opacity="0.55"
+    />
+  </g>
+</svg>

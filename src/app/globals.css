@@ -532,7 +532,6 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .page-scroll-progress,
   .hero-content,
-  .how-progress-bar,
   .scroll-atmosphere {
     transition: none !important;
   }
@@ -798,39 +797,7 @@ img {
 }
 
 .how {
-  --how-progress: 0;
-  position: relative;
-  padding: 0;
-  min-height: 240vh;
   background: transparent;
-}
-
-.how-sticky {
-  position: sticky;
-  top: 0;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  padding: clamp(88px, 12vh, 120px) 0 clamp(48px, 8vh, 80px);
-  background: transparent;
-}
-
-.how-progress {
-  width: min(420px, 100%);
-  height: 2px;
-  margin: -8px auto 28px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-}
-
-.how-progress-bar {
-  display: block;
-  height: 100%;
-  width: calc(var(--how-progress) * 100%);
-  border-radius: inherit;
-  background: linear-gradient(90deg, #ff6d24, #ffb089);
-  transition: width 120ms linear;
 }
 
 .how-split {
@@ -842,14 +809,13 @@ img {
 
 .how-journey {
   min-width: 0;
+  height: 100%;
   padding: 28px 26px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-card);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%),
-    var(--glass);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+  background: rgba(18, 18, 28, 0.35);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
 }
 
 .how-journey-startup {
@@ -914,22 +880,6 @@ img {
   gap: 12px;
   align-items: start;
   padding: 0 0 22px;
-  opacity: 0.28;
-  transform: translateY(10px);
-  transition:
-    opacity 320ms var(--ease),
-    transform 320ms var(--ease),
-    filter 320ms var(--ease);
-}
-
-.how-journey-step.is-done,
-.how-journey-step.is-active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.how-journey-step.is-pending {
-  filter: grayscale(0.35);
 }
 
 .how-journey-step:last-child {
@@ -943,20 +893,10 @@ img {
   top: 28px;
   bottom: 0;
   width: 1px;
-  background: rgba(255, 255, 255, 0.08);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 420ms var(--ease), background 320ms var(--ease);
-}
-
-.how-journey-step.is-done:not(:last-child)::before,
-.how-journey-step.is-active:not(:last-child)::before {
-  transform: scaleY(1);
   background: linear-gradient(180deg, rgba(255, 109, 36, 0.75), rgba(255, 255, 255, 0.12));
 }
 
-.how-journey-individual .how-journey-step.is-done:not(:last-child)::before,
-.how-journey-individual .how-journey-step.is-active:not(:last-child)::before {
+.how-journey-individual .how-journey-step:not(:last-child)::before {
   background: linear-gradient(180deg, rgba(158, 182, 224, 0.75), rgba(255, 255, 255, 0.12));
 }
 
@@ -966,40 +906,17 @@ img {
   display: inline-grid;
   place-items: center;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 109, 36, 0.45);
+  background: rgba(255, 109, 36, 0.1);
+  color: #ffb089;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.04em;
   position: relative;
   z-index: 1;
-  transition: border-color 280ms var(--ease), background 280ms var(--ease), color 280ms var(--ease),
-    box-shadow 280ms var(--ease), transform 280ms var(--ease);
 }
 
-.how-journey-step.is-active .how-journey-index {
-  border-color: rgba(255, 109, 36, 0.7);
-  background: rgba(255, 109, 36, 0.18);
-  color: #ffb089;
-  box-shadow: 0 0 0 4px rgba(255, 109, 36, 0.12);
-  transform: scale(1.06);
-}
-
-.how-journey-step.is-done .how-journey-index {
-  border-color: rgba(255, 109, 36, 0.45);
-  background: rgba(255, 109, 36, 0.1);
-  color: #ffb089;
-}
-
-.how-journey-individual .how-journey-step.is-active .how-journey-index {
-  border-color: rgba(158, 182, 224, 0.7);
-  background: rgba(158, 182, 224, 0.16);
-  color: #c5d4ef;
-  box-shadow: 0 0 0 4px rgba(158, 182, 224, 0.12);
-}
-
-.how-journey-individual .how-journey-step.is-done .how-journey-index {
+.how-journey-individual .how-journey-index {
   border-color: rgba(158, 182, 224, 0.45);
   background: rgba(158, 182, 224, 0.1);
   color: #c5d4ef;
@@ -1011,17 +928,7 @@ img {
   font-weight: 750;
   letter-spacing: -0.02em;
   line-height: 1.45;
-  color: rgba(242, 244, 248, 0.55);
-  transition: color 280ms var(--ease);
-}
-
-.how-journey-step.is-done p,
-.how-journey-step.is-active p {
   color: #f2f4f8;
-}
-
-.how-journey-step.is-active p {
-  color: #fff;
 }
 
 .how-split-rail {
@@ -1343,15 +1250,6 @@ img {
   .path-grid {
     grid-template-columns: 1fr;
     gap: 34px;
-  }
-
-  .how {
-    min-height: 220vh;
-  }
-
-  .how-sticky {
-    align-items: flex-start;
-    padding-top: 84px;
   }
 
   .how-split {

@@ -1,5 +1,5 @@
 import Reveal, { RevealItem } from "@/components/Reveal";
-import { APPLY_URL, CTA_BROWSE, CTA_COMPANY } from "@/lib/site";
+import { APPLY_URL, CTA_COMPANY } from "@/lib/site";
 
 export default function WhySection() {
   return (
@@ -56,11 +56,6 @@ export default function WhySection() {
                   <li>성장 기록 무료 구독</li>
                   <li>투자 미팅 요청</li>
                 </ul>
-                <div className="path-cta">
-                  <a className="btn btn-line" href="#browse">
-                    {CTA_BROWSE}
-                  </a>
-                </div>
               </article>
             </RevealItem>
           </div>
