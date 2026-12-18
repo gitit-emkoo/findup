@@ -58,10 +58,10 @@ export default function ValueTry() {
         <p>
           {ready
             ? "입력한 기준으로 범위를 준비했습니다. 정확한 금액은 로그인 후 확인할 수 있습니다."
-            : "세 가지만 고르면, 우리 회사 범위를 확인할 준비가 됩니다."}
+            : "우리 회사 범위를 확인할 수 있습니다."}
         </p>
         <a className="btn btn-primary" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
-          로그인하고 확인하기
+          기업 등록 후 확인하기
         </a>
       </div>
     </div>

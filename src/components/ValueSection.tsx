@@ -9,10 +9,10 @@ export default function ValueSection() {
           <RevealItem index={0}>
             <div className="section-head centered">
               <h2 id="value-title" className="section-title">
-                우리 회사의 현재 가치는 어느 정도일까?
+                우리 회사의 현재 가치는?
               </h2>
               <p className="section-lead">
-                FIND.UP에 등록한 기업은 일반적 근거에 의한 기업가치를 추산해 볼 수 있습니다.
+                FIND.UP에 등록한 기업은 통상적 근거에 의한 기업가치를 추산해 볼 수 있습니다.
               </p>
             </div>
           </RevealItem>

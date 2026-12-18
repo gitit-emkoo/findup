@@ -9,7 +9,7 @@ export default function WhySection() {
           <RevealItem index={0}>
             <div className="why-intro">
               <div className="path-story">
-                <h2 id="why-title">좋은 기업이 사라지는 이유는?</h2>
+                <h2 id="why-title">대부분 실패하는 이유</h2>
                 <p>
                   서비스나 제품을 잘 만들고도 초기 성장에 필요한 자금을 확보하지 못해 많은
                   기업들은 시장을 떠납니다.
@@ -31,7 +31,7 @@ export default function WhySection() {
                 <p>우리 팀을 먼저 알아볼 새로운 투자자를 만나세요.</p>
                 <ul>
                   <li>개인 투자자에게 기업 소개</li>
-                  <li>제품·성과 등 성장 기록으로 관심 투자자 선택</li>
+                  <li>제품·성과 등 성장 기록이 관심 투자자에게 전달</li>
                   <li>미팅을 통한 투자 유치</li>
                 </ul>
                 <div className="path-cta">

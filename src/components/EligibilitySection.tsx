@@ -23,7 +23,7 @@ export default function EligibilitySection() {
           <RevealItem index={0}>
             <div className="section-head centered">
               <h2 id="eligibility-title" className="section-title">
-                운영 중인 서비스나 제품이 있다면 기회는 열려 있습니다.
+                운영 중인 서비스나 제품이 있다면<br />기회는 열려 있습니다.
               </h2>
               <p className="section-lead">
                 FINDUP은 실제 고객이 이용할 수 있는 서비스나 제품이 출시된 초기 스타트업을

@@ -11,7 +11,7 @@ export default function PreviewSection() {
               <h2 id="preview-title" className="section-title">
                 기업과 서비스가 FIND.UP에 공개되고
                 <br />
-                성장을 구독하며 관심을 갖던 투자자와 미팅으로 이어집니다. 
+                성장을 지켜보며 관심을 갖던 투자자와 미팅으로 이어집니다. 
               </h2>
             </div>
           </RevealItem>

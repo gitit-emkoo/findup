@@ -52,7 +52,7 @@ export default function HeroSection() {
         <h1 id="hero-title" className="hero-title">
           VC보다 먼저 알아봐 줄
           <br />
-          <span className="hero-title-accent">개인 투자자</span>를 만나세요.
+          <span className="hero-title-accent">개인 투자자</span>를 만나세요
         </h1>
 
         <p className="hero-lead">
@@ -68,7 +68,7 @@ export default function HeroSection() {
           </a>
         </div>
 
-        <p className="hero-note">50개 선별 무료 등록 (선착순)</p>
+        <p className="hero-note">50개 기업 무료 등록 (선착순)</p>
       </div>
     </section>
   );
