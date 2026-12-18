@@ -8,7 +8,7 @@ export default function FinalCtaSection() {
         <Reveal variant="scale">
           <RevealItem index={0}>
             <h2 id="final-title" className="section-title">
-              좋은 기업, 안목 있는 투자자
+              좋은 기업과 안목 있는 투자자가 성공을 만들어갑니다.
             </h2>
             <p className="section-lead">
               유망한 기업은 생존에 필요한 자금과 성장 기회를 얻고, 개인 투자자는 미래의

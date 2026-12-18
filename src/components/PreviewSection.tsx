@@ -9,9 +9,9 @@ export default function PreviewSection() {
           <RevealItem index={0}>
             <div className="section-head centered">
               <h2 id="preview-title" className="section-title">
-                기업과 서비스가 FIND.UP에 공개되고
+                기업과 서비스가 FIND.UP에 공개되면
                 <br />
-                성장을 지켜보며 관심을 갖던 투자자와 미팅으로 이어집니다. 
+                관심을 갖고 성장을 지켜보던 투자자와 미팅으로 이어집니다. 
               </h2>
             </div>
           </RevealItem>

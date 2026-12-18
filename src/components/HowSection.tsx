@@ -53,7 +53,7 @@ export default function HowSection() {
                 발견에서 투자까지
               </h2>
               <p className="section-lead">
-                스타트업과 개인 투자자가 각자의 여정으로 만나, 투자 기회로 이어집니다.
+                스타트업과 개인 투자자가 각자의 여정으로 만나서 투자로 이어집니다.
               </p>
             </div>
           </RevealItem>

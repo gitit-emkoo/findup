@@ -9,7 +9,7 @@ export default function WhySection() {
           <RevealItem index={0}>
             <div className="why-intro">
               <div className="path-story">
-                <h2 id="why-title">대부분 실패하는 이유</h2>
+                <h2 id="why-title">대부분 실패하게 되는 이유는</h2>
                 <p>
                   서비스나 제품을 잘 만들고도 초기 성장에 필요한 자금을 확보하지 못해 많은
                   기업들은 시장을 떠납니다.

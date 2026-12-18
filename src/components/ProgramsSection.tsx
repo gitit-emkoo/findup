@@ -26,7 +26,7 @@ export default function ProgramsSection() {
           <RevealItem index={0}>
             <div className="section-head">
               <h2 id="programs-title" className="section-title">
-                성장을 위한 그 다음도 준비되고 있습니다.
+                성공을 위한 그 다음도 준비되고 있습니다.
               </h2>
               <p className="section-lead">
                 VC 투자 심사역, 성공한 선배 창업자들과 교류할 수 있는 기회를 넓혀 드리려고
