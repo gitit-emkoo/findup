@@ -115,6 +115,15 @@ img {
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.2;
+  word-break: keep-all;
+}
+
+.section-title-accent {
+  color: var(--orange);
+}
+
+.copy-break-mobile {
+  display: none;
 }
 
 .section-lead {
@@ -324,7 +333,20 @@ img {
   color: rgba(255, 255, 255, 0.92);
   font-size: clamp(17px, 1.8vw, 21px);
   line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: normal;
   animation: rise 800ms var(--ease) 160ms both;
+}
+
+.hero-lead-break {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .hero-lead-break,
+  .copy-break-mobile {
+    display: block;
+  }
 }
 
 .hero-actions {

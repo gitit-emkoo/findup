@@ -14,6 +14,6 @@ export const CTA_COMPANY = "무료 등록 신청";
 
 
 export const COMPANY_NAME = "KWCC CO., LTD.";
-export const COMPANY_ADDRESS = "경기도 화성시 동타구 동탄대로 646-2, 907호";
+export const COMPANY_ADDRESS = "경기도 화성시 동탄구 동탄대로 646-2, 907호";
 export const COMPANY_EMAIL = "admin@kwcc.im";
 

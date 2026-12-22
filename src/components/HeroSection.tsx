@@ -56,7 +56,9 @@ export default function HeroSection() {
         </h1>
 
         <p className="hero-lead">
-          좋은 서비스를 만들었다면, 최대한 많은 투자 기회를 얻는것이
+          좋은 서비스를 만들었다면,{" "}
+          <br className="hero-lead-break" />
+          최대한 많은 투자 기회를 얻는것이
           <br />
           성공의 Key 입니다.
         </p>
